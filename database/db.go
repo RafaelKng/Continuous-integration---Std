@@ -27,7 +27,9 @@ func ConectaComBancoDeDados() {
 		log.Panic("Erro ao conectar com banco de dados")
 	}
 
-	DB.AutoMigrate(&models.Aluno{})
+	if err := DB.AutoMigrate(&models.Aluno{}); err != nil {
+		log.Panic("Erro ao executar migração: " + err.Error())
+	}
 }
 
 func getenv(key, fallback string) string {
